@@ -129,7 +129,21 @@ export interface JikanPaginatedResponse<T> {
   };
 }
 
-export type GameMode = 'anime' | 'character' | 'manga' | 'studio';
+export type GameMode = 'anime' | 'character' | 'manga' | 'studio' | 'daily-character' | 'daily-blurred' | 'character-guess-infinite';
+
+export interface CharacterAttributes {
+  anime: string;
+  animeId: number;
+  favoriteRange: string;
+  hasKanji: boolean;
+  nameLength: string;
+}
+
+export interface GuessResult {
+  attribute: string;
+  value: string;
+  status: 'correct' | 'partial' | 'wrong';
+}
 
 export interface GameState {
   score: number;

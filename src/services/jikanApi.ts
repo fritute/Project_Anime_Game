@@ -144,3 +144,16 @@ export async function getCharacterById(id: number): Promise<Character> {
     throw error;
   }
 }
+
+// Buscar personagens de um anime específico
+export async function getAnimeCharacters(animeId: number): Promise<Character[]> {
+  try {
+    const response = await fetchWithRateLimit(`${BASE_URL}/anime/${animeId}/characters`);
+    const data: { data: Array<{ character: Character }> } = await response.json();
+    // A API retorna um array de objetos com { character, role }, então extraímos apenas os personagens
+    return data.data.map(item => item.character).slice(0, 50); // Limita a 50 personagens
+  } catch (error) {
+    console.error('Erro ao buscar personagens do anime:', error);
+    throw error;
+  }
+}

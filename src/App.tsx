@@ -5,10 +5,15 @@ import { GuessAnime } from './games/GuessAnime';
 import { GuessCharacter } from './games/GuessCharacter';
 import { GuessManga } from './games/GuessManga';
 import { GuessStudio } from './games/GuessStudio';
+import { DailyCharacterGuess } from './games/DailyCharacterGuess';
+import { DailyBlurredPoster } from './games/DailyBlurredPoster';
+import { CharacterGuessInfinite } from './games/CharacterGuessInfinite';
+import { useTheme } from './hooks/useTheme';
 import './App.css';
 
 function App() {
   const [currentMode, setCurrentMode] = useState<GameMode | null>(null);
+  const { theme, setTheme, toggleTheme } = useTheme();
 
   const handleSelectMode = (mode: GameMode) => {
     setCurrentMode(mode);
@@ -19,7 +24,7 @@ function App() {
   };
 
   if (currentMode === null) {
-    return <Menu onSelectMode={handleSelectMode} />;
+    return <Menu onSelectMode={handleSelectMode} theme={theme} setTheme={setTheme} toggleTheme={toggleTheme} />;
   }
 
   switch (currentMode) {
@@ -31,8 +36,14 @@ function App() {
       return <GuessManga onBackToMenu={handleBackToMenu} />;
     case 'studio':
       return <GuessStudio onBackToMenu={handleBackToMenu} />;
+    case 'daily-character':
+      return <DailyCharacterGuess onBackToMenu={handleBackToMenu} />;
+    case 'daily-blurred':
+      return <DailyBlurredPoster onBackToMenu={handleBackToMenu} />;
+    case 'character-guess-infinite':
+      return <CharacterGuessInfinite onBackToMenu={handleBackToMenu} />;
     default:
-      return <Menu onSelectMode={handleSelectMode} />;
+      return <Menu onSelectMode={handleSelectMode} theme={theme} toggleTheme={toggleTheme} />;
   }
 }
 
